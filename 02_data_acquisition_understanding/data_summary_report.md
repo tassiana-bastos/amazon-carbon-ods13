@@ -48,7 +48,19 @@ A série PRODES é a fonte quantitativa principal para:
 
 Os cálculos quantitativos são realizados por Python. O LLM recebe os fatos preparados e os utiliza para explicar os resultados; não deve ser encarregado de inventar ou estimar valores ausentes.
 
-### 2.4 Limitações de interpretação
+### 2.4 Indicadores derivados e interpretação
+
+A partir dos registros disponíveis, a aplicação pode apresentar indicadores descritivos, respeitando o recorte selecionado e a disponibilidade efetiva dos dados:
+
+- quantidade de registros, UFs e anos presentes na base;
+- valores de desmatamento por UF e ano;
+- comparações entre UFs e períodos;
+- valor mais recente disponível por UF;
+- variação entre anos selecionados, quando houver registros comparáveis.
+
+Esses indicadores descrevem a série disponível; não representam previsões nem medidas diretas de carbono ou de impactos socioambientais. A ausência de um registro não deve ser convertida automaticamente em zero.
+
+### 2.5 Limitações de interpretação
 
 - O arquivo representa os campos e o recorte exportado descritos acima; não se deve presumir que contenha todas as variáveis ambientais ou sociais da Amazônia Legal.
 - A série não contém, por si só, medidas diretas de carbono irrecuperável, emissões de GEE, situação fundiária, saúde, conflitos ou indicadores específicos de povos indígenas.
@@ -129,11 +141,20 @@ A estratégia documentada combina:
 
 A extração de notas não exige uma chamada adicional ao LLM. Essa estratégia reduz o volume de histórico enviado, mas não equivale a uma memória semântica completa: as notas descritas concentram-se em nomes e siglas de UFs.
 
-### 6.3 Envio ao provedor
+### 6.3 Envio ao provedor e regras de interpretação
 
 A aplicação utiliza um LLM remoto por meio do OpenRouter. A chave é lida no servidor por variável de ambiente ou arquivo `.env`; não deve ser exposta no código, na interface ou no repositório. O modelo configurado é selecionado por `OPENROUTER_MODEL`, podendo variar conforme a configuração do ambiente.
 
-O contexto enviado ao provedor pode incluir a pergunta, mensagens recentes, notas, fatos PRODES e trechos de notícias recuperados. Como esse processamento ocorre por meio de um serviço externo, não devem ser inseridos dados pessoais ou sensíveis.
+O contexto enviado ao provedor pode incluir a pergunta, mensagens recentes, notas, fatos PRODES e trechos de notícias recuperados. O prompt orienta o modelo a:
+
+- utilizar as evidências e os dados fornecidos no contexto, sem inventar valores;
+- reconhecer quando as fontes disponíveis não permitem responder;
+- utilizar os fatos quantitativos preparados em Python, sem atribuir ao LLM o cálculo de indicadores ou rankings;
+- distinguir valores/taxas anuais de uma área geográfica acumulada;
+- não apresentar os dados atuais como medidas diretas de estoque de carbono, carbono irrecuperável ou emissões;
+- tratar notícias como contexto complementar, e não como prova de causalidade.
+
+Como esse processamento ocorre por meio de um serviço externo, não devem ser inseridos dados pessoais ou sensíveis.
 
 ### 6.4 Limitações e tratamento de falhas
 

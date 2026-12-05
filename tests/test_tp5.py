@@ -68,3 +68,48 @@ def test_news_retrieval_returns_source_metadata():
     assert isinstance(news, list)
     if news:
         assert {"titulo", "data_publicacao", "url", "trecho"} <= set(news[0])
+
+# Testes de regressão para evitar falsos positivos na extração de UFs.
+# A extração deve reconhecer nomes completos e siglas em maiúsculas,
+# sem confundir palavras comuns como "para" e "se" com estados.
+
+def test_para_nao_deve_ser_identificado_como_para():
+    notes = main.extrair_notas([
+        {"role": "user", "content": "Quero analisar os dados para o próximo ano."}
+    ])
+    assert notes == []
+
+
+def test_se_nao_deve_ser_identificado_como_sergipe():
+    notes = main.extrair_notas([
+        {"role": "user", "content": "E se compararmos os dados?"}
+    ])
+    assert notes == []
+
+
+def test_para_com_acento_deve_identificar_para():
+    notes = main.extrair_notas([
+        {"role": "user", "content": "Analise o desmatamento no Pará."}
+    ])
+    assert notes == ["Pará (PA)"]
+
+
+def test_sergipe_por_nome_completo():
+    notes = main.extrair_notas([
+        {"role": "user", "content": "Quero analisar Sergipe."}
+    ])
+    assert notes == ["Sergipe (SE)"]
+
+
+def test_siglas_em_maiusculas():
+    notes = main.extrair_notas([
+        {"role": "user", "content": "Compare PA e SE."}
+    ])
+    assert notes == ["Pará (PA)", "Sergipe (SE)"]
+
+
+def test_siglas_minusculas_nao_devem_ser_identificadas():
+    notes = main.extrair_notas([
+        {"role": "user", "content": "Compare pa e se."}
+    ])
+    assert notes == []

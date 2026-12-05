@@ -12,6 +12,30 @@ O projeto reúne essas fontes em uma aplicação exploratória para permitir que
 
 A aplicação oferece apoio à exploração e interpretação das informações disponíveis. Não substitui estudos especializados, bases oficiais completas ou processos de decisão de políticas públicas.
 
+### Alinhamento ESG, ODS 13 e valor para o negócio
+
+O projeto está alinhado principalmente ao pilar **Environmental (E)** da abordagem ESG, por disponibilizar ferramentas de exploração e monitoramento de dados relacionados ao desmatamento na Amazônia Legal. A contribuição para o **ODS 13 — Ação contra a Mudança Global do Clima** ocorre por meio do acompanhamento de um fenômeno ambiental associado às mudanças climáticas e à conservação dos ecossistemas.
+
+Como contribuição complementar, o projeto contempla aspectos de **Governance (G)** ao promover transparência na apresentação dos indicadores, identificação das fontes, rastreabilidade das notícias e explicitação das limitações dos dados utilizados. O projeto não apresenta indicadores suficientes para afirmar uma contribuição mensurada ao pilar Social (S).
+
+O principal problema de negócio abordado é a dificuldade de reunir, consultar e interpretar informações territoriais e temporais sobre o desmatamento, complementando os indicadores quantitativos com notícias ambientais contextualizadas.
+
+A aplicação apoia analistas ambientais, pesquisadores, equipes de conservação e gestores públicos na identificação de Unidades Federativas que merecem investigação e monitoramento, oferecendo informações para subsidiar a análise humana e o planejamento de ações.
+
+A decisão apoiada consiste em identificar prioridades de investigação e acompanhamento territorial, considerando a distribuição e a evolução dos registros de desmatamento. A aplicação não determina automaticamente ações de fiscalização, investimentos ou políticas públicas.
+
+Os indicadores utilizados são:
+
+- Área anual registrada por Unidade Federativa, em km².
+- Evolução dos valores entre anos disponíveis.
+- Variação absoluta e percentual entre períodos comparáveis.
+- Ranking descritivo das Unidades Federativas.
+- Quantidade e contexto das notícias ambientais coletadas.
+
+A base PRODES/TerraBrasilis fornece os dados quantitativos. As notícias da Agência Brasil complementam a interpretação contextual, sem estabelecer causalidade entre acontecimentos jornalísticos e variações de desmatamento.
+
+O projeto não mede diretamente emissões de gases de efeito estufa, estoque de carbono, carbono irrecuperável ou impactos sociais específicos. Portanto, sua contribuição ao ODS 13 é de apoio à informação, exploração e monitoramento, e não de mensuração direta dos resultados climáticos.
+
 ## 2. Pergunta orientadora
 
 Como os registros históricos de desmatamento disponíveis para a Amazônia Legal se distribuem entre as Unidades Federativas e ao longo dos anos, e como notícias ambientais coletadas podem complementar a exploração desses dados?
@@ -73,11 +97,16 @@ Desenvolver e manter uma aplicação multipágina que integre dados estruturados
 - Possibilidade de restaurar e apagar uma conversa.
 - Configuração da chave por variável de ambiente/arquivo `.env`, sem versionar o segredo.
 
+**Papel, contexto e diretrizes do assistente conversacional**
+
+O assistente atua como apoio à exploração e interpretação dos dados ambientais disponíveis no projeto. O contexto enviado ao LLM pode incluir fatos quantitativos calculados pelo backend a partir da base PRODES/TerraBrasilis, notas simples de entidades/UFs extraídas por Python do histórico, uma janela recente de mensagens e notícias recuperadas por correspondência lexical na base da Agência Brasil.
+
+As respostas devem permanecer dentro do escopo e das evidências fornecidas: não inventar valores ou fontes, reconhecer quando a base não contém a informação solicitada, distinguir os dados quantitativos das informações jornalísticas e não afirmar relações causais ou impactos sociais que não possam ser demonstrados pelas fontes disponíveis. Os valores quantitativos devem ser obtidos pelo processamento em Python, e não estimados pelo LLM. Essas diretrizes devem permanecer alinhadas às instruções de sistema efetivamente configuradas no código da API.
+
+
 ### 6.2 Evolução histórica
 
 O projeto foi desenvolvido incrementalmente. As etapas anteriores estabeleceram a compreensão do problema, a organização das fontes, a aplicação Streamlit, a coleta e apresentação de notícias e a API. A etapa TP4 documentou e experimentou uma abordagem de classificação textual com modelo local Qwen. Na evolução para o TP5, a implementação conversacional foi direcionada à Opção 1, com LLM remoto via OpenRouter, para evitar a necessidade de carregar pesos de modelo no ambiente de execução.
-
-A documentação e os arquivos históricos das etapas anteriores podem ser mantidos no repositório como registro do processo. A abordagem local do TP4 não deve ser descrita como mecanismo ativo da memória conversacional TP5.
 
 ### 6.3 Fora do escopo / não alegado como funcionalidade entregue
 

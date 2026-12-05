@@ -158,55 +158,103 @@ def resumo_dados():
 
 # ----------------------------- Conversational memory -----------------------------
 
-UF_ALIASES = {
-    "acre": "Acre (AC)", "ac": "Acre (AC)",
-    "alagoas": "Alagoas (AL)", "al": "Alagoas (AL)",
-    "amapa": "Amapá (AP)", "amapá": "Amapá (AP)", "ap": "Amapá (AP)",
-    "amazonas": "Amazonas (AM)", "am": "Amazonas (AM)",
-    "bahia": "Bahia (BA)", "ba": "Bahia (BA)",
-    "ceara": "Ceará (CE)", "ceará": "Ceará (CE)", "ce": "Ceará (CE)",
-    "distrito federal": "Distrito Federal (DF)", "df": "Distrito Federal (DF)",
-    "espirito santo": "Espírito Santo (ES)", "espírito santo": "Espírito Santo (ES)", "es": "Espírito Santo (ES)",
-    "goias": "Goiás (GO)", "goiás": "Goiás (GO)", "go": "Goiás (GO)",
-    "maranhao": "Maranhão (MA)", "maranhão": "Maranhão (MA)", "ma": "Maranhão (MA)",
-    "mato grosso": "Mato Grosso (MT)", "mt": "Mato Grosso (MT)",
-    "mato grosso do sul": "Mato Grosso do Sul (MS)", "ms": "Mato Grosso do Sul (MS)",
-    "minas gerais": "Minas Gerais (MG)", "mg": "Minas Gerais (MG)",
-    "para": "Pará (PA)", "pará": "Pará (PA)", "pa": "Pará (PA)",
-    "paraiba": "Paraíba (PB)", "paraíba": "Paraíba (PB)", "pb": "Paraíba (PB)",
-    "parana": "Paraná (PR)", "paraná": "Paraná (PR)", "pr": "Paraná (PR)",
-    "pernambuco": "Pernambuco (PE)", "pe": "Pernambuco (PE)",
-    "piaui": "Piauí (PI)", "piauí": "Piauí (PI)", "pi": "Piauí (PI)",
-    "rio de janeiro": "Rio de Janeiro (RJ)", "rj": "Rio de Janeiro (RJ)",
-    "rio grande do norte": "Rio Grande do Norte (RN)", "rn": "Rio Grande do Norte (RN)",
-    "rio grande do sul": "Rio Grande do Sul (RS)", "rs": "Rio Grande do Sul (RS)",
-    "rondonia": "Rondônia (RO)", "rondônia": "Rondônia (RO)", "ro": "Rondônia (RO)",
-    "roraima": "Roraima (RR)", "rr": "Roraima (RR)",
-    "santa catarina": "Santa Catarina (SC)", "sc": "Santa Catarina (SC)",
-    "sao paulo": "São Paulo (SP)", "são paulo": "São Paulo (SP)", "sp": "São Paulo (SP)",
-    "sergipe": "Sergipe (SE)", "se": "Sergipe (SE)",
-    "tocantins": "Tocantins (TO)", "to": "Tocantins (TO)",
+
+# Nomes completos: podem ser escritos em maiúsculas ou minúsculas.
+UF_NAMES = {
+    "acre": "Acre (AC)",
+    "alagoas": "Alagoas (AL)",
+    "amapa": "Amapá (AP)",
+    "amapá": "Amapá (AP)",
+    "amazonas": "Amazonas (AM)",
+    "bahia": "Bahia (BA)",
+    "ceara": "Ceará (CE)",
+    "ceará": "Ceará (CE)",
+    "distrito federal": "Distrito Federal (DF)",
+    "espirito santo": "Espírito Santo (ES)",
+    "espírito santo": "Espírito Santo (ES)",
+    "goias": "Goiás (GO)",
+    "goiás": "Goiás (GO)",
+    "maranhao": "Maranhão (MA)",
+    "maranhão": "Maranhão (MA)",
+    "mato grosso": "Mato Grosso (MT)",
+    "mato grosso do sul": "Mato Grosso do Sul (MS)",
+    "minas gerais": "Minas Gerais (MG)",
+    "pará": "Pará (PA)",
+    "paraiba": "Paraíba (PB)",
+    "paraíba": "Paraíba (PB)",
+    "parana": "Paraná (PR)",
+    "paraná": "Paraná (PR)",
+    "pernambuco": "Pernambuco (PE)",
+    "piaui": "Piauí (PI)",
+    "piauí": "Piauí (PI)",
+    "rio de janeiro": "Rio de Janeiro (RJ)",
+    "rio grande do norte": "Rio Grande do Norte (RN)",
+    "rio grande do sul": "Rio Grande do Sul (RS)",
+    "rondonia": "Rondônia (RO)",
+    "rondônia": "Rondônia (RO)",
+    "roraima": "Roraima (RR)",
+    "santa catarina": "Santa Catarina (SC)",
+    "sao paulo": "São Paulo (SP)",
+    "são paulo": "São Paulo (SP)",
+    "sergipe": "Sergipe (SE)",
+    "tocantins": "Tocantins (TO)",
 }
-UF_PATTERN = re.compile(
+
+# Siglas: somente em maiúsculas e como palavras isoladas.
+UF_CODES = {
+    "AC": "Acre (AC)", "AL": "Alagoas (AL)",
+    "AP": "Amapá (AP)", "AM": "Amazonas (AM)",
+    "BA": "Bahia (BA)", "CE": "Ceará (CE)",
+    "DF": "Distrito Federal (DF)", "ES": "Espírito Santo (ES)",
+    "GO": "Goiás (GO)", "MA": "Maranhão (MA)",
+    "MT": "Mato Grosso (MT)", "MS": "Mato Grosso do Sul (MS)",
+    "MG": "Minas Gerais (MG)", "PA": "Pará (PA)",
+    "PB": "Paraíba (PB)", "PR": "Paraná (PR)",
+    "PE": "Pernambuco (PE)", "PI": "Piauí (PI)",
+    "RJ": "Rio de Janeiro (RJ)", "RN": "Rio Grande do Norte (RN)",
+    "RS": "Rio Grande do Sul (RS)", "RO": "Rondônia (RO)",
+    "RR": "Roraima (RR)", "SC": "Santa Catarina (SC)",
+    "SP": "São Paulo (SP)", "SE": "Sergipe (SE)",
+    "TO": "Tocantins (TO)",
+}
+
+UF_NAMES_PATTERN = re.compile(
     r"\b(" + "|".join(
-        re.escape(k) for k in sorted(UF_ALIASES, key=len, reverse=True)
+        re.escape(name)
+        for name in sorted(UF_NAMES, key=len, reverse=True)
     ) + r")\b",
     re.IGNORECASE
 )
 
+UF_CODES_PATTERN = re.compile(
+    r"\b(" + "|".join(UF_CODES) + r")\b"
+)
+
 
 def extrair_notas(messages: list[dict]) -> list[str]:
-    """Memória de entidades: Python guarda estados citados ao longo de toda a conversa."""
+    """Extrai nomes completos e siglas válidas das mensagens do usuário."""
     seen = []
+
     for message in messages:
         if message.get("role") != "user":
             continue
-        text = message.get("content", "").casefold()
-        for match in UF_PATTERN.finditer(text):
+
+        content = message.get("content", "")
+
+        # Nomes completos, sem confundir preposições com estados.
+        for match in UF_NAMES_PATTERN.finditer(content):
             alias = match.group(0).casefold()
-            note = UF_ALIASES.get(alias)
+            note = UF_NAMES.get(alias)
             if note and note not in seen:
                 seen.append(note)
+
+        # Siglas apenas quando digitadas em maiúsculas.
+        for match in UF_CODES_PATTERN.finditer(content):
+            code = match.group(0)
+            note = UF_CODES.get(code)
+            if note and note not in seen:
+                seen.append(note)
+
     return seen
 
 
